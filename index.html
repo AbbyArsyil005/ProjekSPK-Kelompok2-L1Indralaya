@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekomendasi Game Metode MABAC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR SEDERHANA -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="goToPage('page-intro')">
+        <span class="brand-dot"></span>
+        <span>Prototype<strong>SPK</strong></span>
+      </div>
+      <div class="topbar-tag">Metode MABAC • Kelompok 2</div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HALAMAN 1: INTRO PEMBUKA (SPLIT LAYOUT)
+  ========================================================== -->
+  <section id="page-intro" class="page active">
+    <div class="container intro-grid">
+      
+      <!-- KIRI: KOLASE KOMPILASI GAMBAR GAME (TEMPLATE KOSONG) -->
+      <div class="collage-wrapper">
+        <div class="collage-grid">
+          <div class="collage-slot slot-tall">
+            <!-- Nanti ganti isi div ini dengan <img src="nama-gambar.jpg" alt="Game 1"> -->
+            <div class="slot-placeholder">
+              <span>Slot Gambar 1</span>
+              <small>Cover Utama</small>
+            </div>
+          </div>
+          <div class="collage-slot">
+            <div class="slot-placeholder">
+              <span>Slot Gambar 2</span>
+              <small>Game Cover</small>
+            </div>
+          </div>
+          <div class="collage-slot">
+            <div class="slot-placeholder">
+              <span>Slot Gambar 3</span>
+              <small>Game Cover</small>
+            </div>
+          </div>
+          <div class="collage-slot slot-wide">
+            <div class="slot-placeholder">
+              <span>Slot Gambar 4</span>
+              <small>Banner Game</small>
+            </div>
+          </div>
+          <div class="collage-slot">
+            <div class="slot-placeholder">
+              <span>Slot Gambar 5</span>
+              <small>Game Cover</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANAN: TEKS AJAKAN & TOMBOL MULAI -->
+      <div class="intro-content">
+        <span class="pill-badge">Sistem Pendukung Keputusan</span>
+        <h1>Siap mencari game rekomendasi?</h1>
+        <p class="intro-desc">
+          Bingung mau main game apa yang pas sama isi dompet, kuota, dan waktu luangmu? 
+          Atur preferensi gaya mainmu dalam 1 menit, dan biarkan algoritma <strong>MABAC</strong> menyusun peringkat game terbaik dari 25 pilihan populer.
+        </p>
+        <div class="intro-actions">
+          <button class="btn-primary btn-lg" onclick="goToPage('page-quiz')">
+            Mulai Cari Game &rarr;
+          </button>
+        </div>
+        <div class="intro-stats">
+          <div class="stat-item">
+            <strong>25</strong>
+            <span>Game Pilihan</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>7</strong>
+            <span>Kriteria</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Kalkulasi MABAC</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="page-quiz" class="page">
+    <div class="container quiz-container">
+      
+      <div class="quiz-header">
+        <button class="btn-ghost" onclick="goToPage('page-intro')">&larr; Kembali</button>
+        <h2>Atur Gaya Main &amp; Prioritasmu</h2>
+        <p>Geser skala dari <strong>1</strong> (tidak terlalu penting) sampai <strong>5</strong> (sangat penting buatmu).</p>
+      </div>
+
+      <!-- TOMBOL PRESET DEMO (MEMPERMUDAH DEMO KE DOSEN) -->
+      <div class="preset-box">
+        <span class="preset-label">Coba Cepat (Preset Demo):</span>
+        <div class="preset-buttons">
+          <button type="button" class="btn-preset" onclick="applyPreset('excel')">
+            Validasi Excel (Responden A)
+          </button>
+          <button type="button" class="btn-preset" onclick="applyPreset('hemat')">
+            Mahasiswa Hemat &amp; Sibuk
+          </button>
+          <button type="button" class="btn-preset" onclick="applyPreset('hardcore')">
+            Sultan Story &amp; Grafik
+          </button>
+        </div>
+      </div>
+
+      <!-- LANGKAH 1: PILIH GENRE FAVORIT (MENGATUR C3) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Lagi pengen main genre apa?</h3>
+            <p class="hint">Pilih maksimal <strong>2 genre</strong> (kosongkan jika ingin memakai nilai bawaan dataset Excel).</p>
+          </div>
+        </div>
+        <div id="genre-chips" class="genre-grid">
+          <!-- Di-generate otomatis oleh script.js -->
+        </div>
+      </div>
+
+      <!-- LANGKAH 2: 7 SLIDER BOBOT KRITERIA (C1 - C7) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Ceritain dikit gaya mainmu</h3>
+            <p class="hint">Nilai slider otomatis dikonversi menjadi bobot proporsional (Total = 100%).</p>
+          </div>
+        </div>
+        <div id="sliders-list" class="sliders-wrapper">
+          <!-- Di-generate otomatis oleh script.js -->
+        </div>
+      </div>
+
+      <!-- LANGKAH 3: SYARAT WAJIB / HARD FILTER (OPSIONAL) -->
+      <div class="card section-card">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Ada syarat wajib? <span class="optional-tag">(Opsional)</span></h3>
+          </div>
+        </div>
+        <div class="filter-toggles">
+          <label class="toggle-item">
+            <input type="checkbox" id="filter-free" />
+            <span class="toggle-text">
+              <strong>Cari yang 100% gratis aja (F2P)</strong>
+              <small>Menyaring keluar game berbayar di awal</small>
+            </span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="filter-offline" />
+            <span class="toggle-text">
+              <strong>Harus bisa dimainkan tanpa internet</strong>
+              <small>Hanya menampilkan game Offline / Fleksibel</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- TOMBOL EKSEKUSI -->
+      <div class="quiz-footer">
+        <button type="button" class="btn-primary btn-lg btn-full" onclick="runMabacProcess()">
+          Temukan Game Rekomendasiku
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 3: LOADING ALA-ALA
+  ========================================================== -->
+  <section id="page-loading" class="page">
+    <div class="loading-box">
+      <div class="wave-spinner">
+        <div class="wave-ring"></div>
+        <div class="wave-ring"></div>
+        <div class="wave-core"></div>
+      </div>
+      <h2>Menghitung Kecocokan Game...</h2>
+      <p id="loading-status" class="loading-text">Menyusun Matriks Keputusan Awal (X)...</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN 4: HASIL REKOMENDASI (PODIUM TOP 3 + LIST)
+  ========================================================== -->
+  <section id="page-result" class="page">
+    <div class="container result-container">
+      
+      <div class="result-header">
+        <div>
+          <span class="pill-badge">Hasil Perankingan MABAC</span>
+          <h2>Rekomendasi Game Terbaik Untukmu</h2>
+          <p id="result-subtitle" class="hint">Diurutkan berdasarkan skor jarak elemen tertinggi dari batas area perkiraan (Si).</p>
+        </div>
+        <div class="result-actions">
+          <button class="btn-outline" onclick="goToPage('page-quiz')">Ubah Preferensi</button>
+          <button class="btn-primary" onclick="resetAndRestart()">Mulai Ulang</button>
+        </div>
+      </div>
+
+      <!-- PODIUM TOP 3 (URUTAN VISUAL: #2 KIRI, #1 TENGAH, #3 KANAN) -->
+      <div id="podium-section" class="podium-grid">
+        <!-- Di-generate otomatis oleh script.js -->
+      </div>
+
+      <!-- TOMBOL INSPEKSI RUMUS MABAC (UNTUK VALIDASI EXCEL) -->
+      <div class="inspector-bar">
+        <button type="button" class="btn-inspector" onclick="toggleMatrixInspector()">
+          Lihat Detail Perhitungan Matriks MABAC &#9662;
+        </button>
+      </div>
+
+      <div id="matrix-inspector" class="card inspector-panel hidden">
+        <h4>Detail Parameter Matriks MABAC</h4>
+        <div id="inspector-content" class="inspector-grid"></div>
+      </div>
+
+      <!-- LIST PERINGKAT 4 KE BAWAH -->
+      <div class="list-section">
+        <div class="list-header">
+          <h3>Peringkat Selanjutnya (#4 ke Bawah)</h3>
+          <div class="zone-legend">
+            <span class="legend-dot upper"></span> Area Atas (G+ / Si &ge; 0)
+            <span class="legend-dot lower"></span> Area Bawah (G- / Si &lt; 0)
+          </div>
+        </div>
+        <div id="ranking-list" class="ranking-list">
+          <!-- Di-generate otomatis oleh script.js -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
