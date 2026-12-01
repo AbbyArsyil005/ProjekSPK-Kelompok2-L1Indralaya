@@ -25,43 +25,12 @@
   <section id="page-intro" class="page active">
     <div class="container intro-grid">
       
-      <!-- KIRI: KOLASE KOMPILASI GAMBAR GAME (TEMPLATE KOSONG) -->
-      <div class="collage-wrapper">
-        <div class="collage-grid">
-          <div class="collage-slot slot-tall">
-            <!-- Taruh gambar di folder images/ dengan nama game1.jpg s/d game5.jpg -->
-            <img src="images/game1.jpg" alt="Game 1" onerror="this.remove()">
-            <div class="slot-placeholder">
-              <span>Slot Gambar 1</span>
-              <small>Cover Utama</small>
-            </div>
-          </div>
-          <div class="collage-slot">
-            <img src="images/game2.jpg" alt="Game 2" onerror="this.remove()">
-            <div class="slot-placeholder">
-              <span>Slot Gambar 2</span>
-              <small>Game Cover</small>
-            </div>
-          </div>
-          <div class="collage-slot">
-            <img src="images/game3.jpg" alt="Game 3" onerror="this.remove()">
-            <div class="slot-placeholder">
-              <span>Slot Gambar 3</span>
-              <small>Game Cover</small>
-            </div>
-          </div>
-          <div class="collage-slot slot-wide">
-            <img src="images/game4.jpg" alt="Game 4" onerror="this.remove()">
-            <div class="slot-placeholder">
-              <span>Slot Gambar 4</span>
-              <small>Banner Game</small>
-            </div>
-          </div>
-          <div class="collage-slot">
-            <img src="images/game5.jpg" alt="Game 5" onerror="this.remove()">
-            <div class="slot-placeholder">
-              <span>Slot Gambar 5</span>
-              <small>Game Cover</small>
+      <!-- KIRI: CAROUSEL GAMBAR GAME (1 GAMBAR, GESER KIRI/KANAN) -->
+      <div class="carousel-wrapper">
+        <div class="carousel" id="game-carousel" aria-roledescription="carousel" aria-label="Galeri game">
+          <div class="carousel-viewport" id="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+              <!-- Slide di-generate otomatis oleh script.js dari folder images/games -->
             </div>
           </div>
         </div>
