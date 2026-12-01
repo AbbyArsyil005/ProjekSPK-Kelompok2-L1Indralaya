@@ -378,6 +378,11 @@ function formatMonetizationLabel(c6) {
   return map[c6] || "-";
 }
 
+// Path gambar tiap game: images/games/A1.jpg ... A25.jpg (sesuai id di dataset)
+function gameImgPath(g) {
+  return `images/games/${g.id}.jpg`;
+}
+
 function renderResults({ ranked, weights, borderG }) {
   const podiumContainer = document.getElementById("podium-section");
   const listContainer = document.getElementById("ranking-list");
@@ -402,6 +407,7 @@ function renderResults({ ranked, weights, borderG }) {
         
         <!-- TEMPLATE GAMBAR KOSONG UNTUK GAME PODIUM -->
         <div class="podium-img-placeholder">
+          <img src="${gameImgPath(g)}" alt="${g.name}" onerror="this.remove()">
           <span>Gambar ${g.name}</span>
           <small>Template Cover #${item.rank}</small>
         </div>

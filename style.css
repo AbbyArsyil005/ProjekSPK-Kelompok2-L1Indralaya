@@ -215,9 +215,12 @@ body {
 }
 
 .collage-slot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 1;
 }
 
 .slot-tall {
@@ -714,6 +717,7 @@ input[type="range"]::-webkit-slider-thumb {
   color: var(--ocean-deep);
   margin-bottom: 14px;
   overflow: hidden;
+  position: relative;
 }
 
 .podium-rank-1 .podium-img-placeholder {
@@ -721,10 +725,14 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .podium-img-placeholder img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 1;
 }
+
 
 .podium-img-placeholder span {
   font-weight: 700;
