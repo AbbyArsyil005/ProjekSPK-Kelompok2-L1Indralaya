@@ -105,10 +105,134 @@ let selectedGenres = [];
    3. INISIALISASI UI SAAT HALAMAN DIMUAT
 ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
+  initCarousel();
   renderGenreChips();
   renderSliders();
   updateWeightPercentages();
 });
+
+
+/* =========================================================
+   3b. CAROUSEL HALAMAN DEPAN (1 GAMBAR, GESER KIRI/KANAN)
+   Gambar diambil dari images/games/A1.jpg ... A25.jpg
+========================================================= */
+function initCarousel() {
+  const track = document.getElementById("carousel-track");
+  const viewport = document.getElementById("carousel-viewport");
+  const total = GAMES_DATA.length;
+
+  const slideHTML = (g, i, lazy) => `
+    <div class="carousel-slide" role="group" aria-label="${i + 1} dari ${total}">
+      <img src="${gameImgPath(g)}" alt="${g.name}" draggable="false" ${lazy ? 'loading="lazy"' : ""}>
+      <div class="carousel-caption">
+        <strong>${g.name}</strong>
+        <span>${g.genre}</span>
+      </div>
+    </div>`;
+
+  // Susunan: [clone terakhir] [1 ... 25] [clone pertama] -> efek melingkar tanpa mundur
+  const last = GAMES_DATA[total - 1];
+  const first = GAMES_DATA[0];
+  track.innerHTML =
+    slideHTML(last, total - 1, false) +
+    GAMES_DATA.map((g, i) => slideHTML(g, i, i > 1)).join("") +
+    slideHTML(first, 0, false);
+
+  let pos = 1;            // posisi di track (1 = gambar pertama asli)
+  let busy = false;       // cegah klik/geser beruntun saat animasi berjalan
+  let autoTimer = null;
+
+  function setX(p, extraPct = 0) {
+    track.style.transform = `translateX(${-p * 100 + extraPct}%)`;
+  }
+
+  function jumpTo(p) {
+    track.classList.add("no-anim");
+    pos = p;
+    setX(pos);
+    void track.offsetWidth; // paksa reflow agar lompatan tidak beranimasi
+    track.classList.remove("no-anim");
+  }
+
+  function move(dir) {
+    if (busy) return;
+    busy = true;
+    pos += dir;
+    setX(pos);
+  }
+
+  // Setelah animasi selesai: kalau sedang di clone, lompat diam-diam ke slide aslinya
+  track.addEventListener("transitionend", e => {
+    if (e.target !== track) return;
+    if (pos === 0) jumpTo(total);
+    else if (pos === total + 1) jumpTo(1);
+    busy = false;
+  });
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(() => move(1), 4500);
+  }
+  function stopAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = null;
+  }
+
+  // Geser dengan jari / mouse (drag)
+  let startX = 0, dragging = false, deltaX = 0;
+  viewport.addEventListener("pointerdown", e => {
+    if (busy) return;
+    dragging = true;
+    startX = e.clientX;
+    deltaX = 0;
+    stopAuto();
+    track.classList.add("no-anim");
+    viewport.classList.add("dragging");
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener("pointermove", e => {
+    // Petunjuk kursor: sisi kiri = panah kiri, sisi kanan = panah kanan (tanpa tombol terlihat)
+    const r = viewport.getBoundingClientRect();
+    viewport.dataset.side = (e.clientX - r.left) < r.width / 2 ? "left" : "right";
+
+    if (!dragging) return;
+    deltaX = e.clientX - startX;
+    setX(pos, (deltaX / viewport.clientWidth) * 100);
+  });
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove("no-anim");
+    viewport.classList.remove("dragging");
+
+    if (deltaX < -50) move(1);
+    else if (deltaX > 50) move(-1);
+    else if (Math.abs(deltaX) < 6 && e.type === "pointerup") {
+      // Klik/tap tanpa geser: separuh kiri = sebelumnya, separuh kanan = berikutnya
+      const r = viewport.getBoundingClientRect();
+      setX(pos);
+      move((e.clientX - r.left) < r.width / 2 ? -1 : 1);
+    } else setX(pos);
+    startAuto();
+  }
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+
+  // Tombol panah keyboard (hanya saat halaman depan aktif)
+  document.addEventListener("keydown", e => {
+    if (!document.getElementById("page-intro").classList.contains("active")) return;
+    if (e.key === "ArrowLeft") { move(-1); startAuto(); }
+    if (e.key === "ArrowRight") { move(1); startAuto(); }
+  });
+
+  // Jeda autoplay saat kursor di atas carousel
+  const box = document.getElementById("game-carousel");
+  box.addEventListener("mouseenter", stopAuto);
+  box.addEventListener("mouseleave", startAuto);
+
+  jumpTo(1);
+  startAuto();
+}
 
 function goToPage(pageId) {
   document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
@@ -378,6 +502,11 @@ function formatMonetizationLabel(c6) {
   return map[c6] || "-";
 }
 
+// Path gambar tiap game: images/games/A1.jpg ... A25.jpg (sesuai id di dataset)
+function gameImgPath(g) {
+  return `images/games/${g.id}.jpg`;
+}
+
 function renderResults({ ranked, weights, borderG }) {
   const podiumContainer = document.getElementById("podium-section");
   const listContainer = document.getElementById("ranking-list");
@@ -402,6 +531,7 @@ function renderResults({ ranked, weights, borderG }) {
         
         <!-- TEMPLATE GAMBAR KOSONG UNTUK GAME PODIUM -->
         <div class="podium-img-placeholder">
+          <img src="${gameImgPath(g)}" alt="${g.name}" onerror="this.remove()">
           <span>Gambar ${g.name}</span>
           <small>Template Cover #${item.rank}</small>
         </div>
